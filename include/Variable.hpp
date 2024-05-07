@@ -1,6 +1,5 @@
 #pragma once
 
-#include "../lib/prettyprint.hpp"
 #include <functional>
 #include <iostream>
 #include <map>
@@ -10,6 +9,7 @@
 #include <string>
 #include <tuple>
 #include <vector>
+#include <memory>
 
 /**
  * @class Variable

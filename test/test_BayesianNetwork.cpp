@@ -5,7 +5,7 @@
 const int NUM_RUNS = 10;
 
 class BayesianNetworkTest : public ::testing::Test {
-  protected:
+public:
     void SetUp() override { srand(time(NULL)); }
 
     // Define Bayesian networks used in tests
@@ -69,7 +69,8 @@ TEST_F(BayesianNetworkTest, exactInference) {
         for (int i = 0; i < NUM_RUNS; ++i) {
             totalExactValue_1 += BN.exactInference({{traffic, true}}, {{umbrella, true}});
             totalExactValue_2 +=
-                BN.exactInference({{traffic, true}, {weekEnd, false}}, {{umbrella, true}});
+                    BN.exactInference({{traffic, true},
+                                       {weekEnd, false}}, {{umbrella, true}});
         }
         // Calculate the average result
         double avgExactValue_1 = totalExactValue_1 / NUM_RUNS;
@@ -91,9 +92,12 @@ TEST_F(BayesianNetworkTest, exactInference) {
         // Run the test NUM_RUNS times
         for (int i = 0; i < NUM_RUNS; ++i) {
             totalExactValue_3 +=
-                BN.exactInference({{burglary, true}}, {{johnCalls, true}, {maryCalls, false}});
-            totalExactValue_4 += BN.exactInference({{burglary, false}, {alarm, true}},
-                                                   {{johnCalls, true}, {maryCalls, true}});
+                    BN.exactInference({{burglary, true}}, {{johnCalls, true},
+                                                           {maryCalls, false}});
+            totalExactValue_4 += BN.exactInference({{burglary, false},
+                                                    {alarm,    true}},
+                                                   {{johnCalls, true},
+                                                    {maryCalls, true}});
         }
         // Calculate the average result
         double avgExactValue_3 = totalExactValue_3 / NUM_RUNS;
@@ -118,8 +122,9 @@ TEST_F(BayesianNetworkTest, approximateInference) {
         // Run the test NUM_RUNS times
         for (int i = 0; i < NUM_RUNS; ++i) {
             totalApproxValue_1 +=
-                BN.approximateInference({{traffic, true}}, {{umbrella, true}}, 10000);
-            totalApproxValue_2 += BN.approximateInference({{traffic, true}, {weekEnd, false}},
+                    BN.approximateInference({{traffic, true}}, {{umbrella, true}}, 10000);
+            totalApproxValue_2 += BN.approximateInference({{traffic, true},
+                                                           {weekEnd, false}},
                                                           {{umbrella, true}}, 10000);
         }
         // Calculate the average result
@@ -142,9 +147,12 @@ TEST_F(BayesianNetworkTest, approximateInference) {
         // Run the test NUM_RUNS times
         for (int i = 0; i < NUM_RUNS; ++i) {
             totalApproxValue_3 += BN.approximateInference(
-                {{burglary, true}}, {{johnCalls, true}, {maryCalls, false}}, 10000);
+                    {{burglary, true}}, {{johnCalls, true},
+                                         {maryCalls, false}}, 10000);
             totalApproxValue_4 += BN.approximateInference(
-                {{burglary, false}, {alarm, true}}, {{johnCalls, true}, {maryCalls, true}}, 10000);
+                    {{burglary, false},
+                     {alarm,    true}}, {{johnCalls, true},
+                                         {maryCalls, true}}, 10000);
         }
         // Calculate the average result
         double avgApproxValue_3 = totalApproxValue_3 / NUM_RUNS;
@@ -170,7 +178,8 @@ TEST_F(BayesianNetworkTest, gibbsInference) {
         for (int i = 0; i < NUM_RUNS; ++i) {
             totalGibbsValue_1 += BN.gibbsInference({{traffic, true}}, {{umbrella, true}}, 10000);
             totalGibbsValue_2 +=
-                BN.gibbsInference({{traffic, true}, {weekEnd, false}}, {{umbrella, true}}, 10000);
+                    BN.gibbsInference({{traffic, true},
+                                       {weekEnd, false}}, {{umbrella, true}}, 10000);
         }
         // Calculate the average result
         double avgGibbsValue_1 = totalGibbsValue_1 / NUM_RUNS;
@@ -192,9 +201,12 @@ TEST_F(BayesianNetworkTest, gibbsInference) {
         // Run the test NUM_RUNS times
         for (int i = 0; i < NUM_RUNS; ++i) {
             totalGibbsValue_3 += BN.gibbsInference({{burglary, true}},
-                                                   {{johnCalls, true}, {maryCalls, false}}, 100000);
-            totalGibbsValue_4 += BN.gibbsInference({{burglary, false}, {alarm, true}},
-                                                   {{johnCalls, true}, {maryCalls, true}}, 100000);
+                                                   {{johnCalls, true},
+                                                    {maryCalls, false}}, 100000);
+            totalGibbsValue_4 += BN.gibbsInference({{burglary, false},
+                                                    {alarm,    true}},
+                                                   {{johnCalls, true},
+                                                    {maryCalls, true}}, 100000);
         }
         // Calculate the average result
         double avgGibbsValue_3 = totalGibbsValue_3 / NUM_RUNS;
