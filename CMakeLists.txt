@@ -12,6 +12,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(SOURCE_FILES
         src/BayesianNetwork.cpp
         src/Variable.cpp
+        src/Factor.cpp
 )
 
 add_library(${PROJECT_NAME} ${SOURCE_FILES})
