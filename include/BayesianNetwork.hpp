@@ -117,6 +117,18 @@ public:
                           unsigned int numIterations);
 
 private:
+
+    /**
+     * Checks if a variable is part of the evidence.
+     * @param var A shared pointer to a variable.
+     * @param evidence A vector of tuples, each consisting of a shared pointer to a variable and a
+     * boolean value, representing the evidence variables with which to compare the given variable.
+     * @return true if the variable is part of the evidence, false otherwise.
+     */
+    bool isVarEvidence(
+            const std::shared_ptr<Variable> &var,
+            const std::vector<std::tuple<std::shared_ptr<Variable>, bool>> evidence);
+
     /**
      * Creates a Factor for a given variable, taking into account the given evidence.
      * @param var: A shared pointer to the Variable for which a Factor is to be created.
